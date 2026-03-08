@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.env
+
+# Database
+db/*.db
+
+# Output files
+output/
+*.xlsx
+
+# Mac
+.DS_Store
+
+# Logs
+logs/

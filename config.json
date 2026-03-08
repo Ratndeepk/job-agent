@@ -1,0 +1,74 @@
+{
+  "keywords": [
+    "data engineer",
+    "data"
+  ],
+  "locations": [
+    "india",
+    "ireland"
+  ],
+  "greenhouse_companies": [
+    "affirm",
+    "airbnb",
+    "asana",
+    "brex",
+    "coinbase",
+    "coursera",
+    "databricks",
+    "datadog",
+    "dropbox",
+    "elastic",
+    "figma",
+    "instacart",
+    "lyft",
+    "reddit",
+    "robinhood",
+    "scaleai",
+    "stripe",
+    "twilio"
+  ],
+  "lever_companies": [
+    "circleci",
+    "docker",
+    "elastic",
+    "figma",
+    "netflix",
+    "palantir",
+    "plaid",
+    "rippling",
+    "slack",
+    "unity",
+    "zapier"
+  ],
+  "smartrecruiters_companies": [
+    "Bosch",
+    "Ikea",
+    "Intel",
+    "Nokia",
+    "Philips",
+    "Siemens",
+    "Sony",
+    "Spotify",
+    "Uber",
+    "intel",
+    "nokia",
+    "visa"
+  ],
+  "workday_companies": [
+    "amazon:amazon-jobs",
+    "nike:nike-careers",
+    "salesforce:salesforcecareers"
+  ],
+  "ashby_companies": [
+    "anthropic",
+    "cursor",
+    "modal",
+    "notion",
+    "openai",
+    "perplexity",
+    "ramp",
+    "retool",
+    "runway",
+    "scaleai"
+  ]
+}

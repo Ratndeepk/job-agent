@@ -1,0 +1,68 @@
+import requests
+import json
+import time
+from pathlib import Path
+
+
+def update_smartrecruiters():
+
+    CONFIG_FILE = Path(__file__).resolve().parent.parent / "config.json"
+
+    candidates = [
+        "Visa",
+        "Intel",
+        "Nokia",
+        "Bosch",
+        "Siemens",
+        "Ikea",
+        "Philips",
+        "Sony",
+        "Uber",
+        "Spotify"
+    ]
+
+    with open(CONFIG_FILE) as f:
+        config = json.load(f)
+
+    existing = set(config.get("smartrecruiters_companies", []))
+
+    new_valid = []
+
+    for slug in candidates:
+
+        url = f"https://api.smartrecruiters.com/v1/companies/{slug}/postings"
+
+        try:
+
+            r = requests.get(url, timeout=10)
+
+            if r.status_code != 200:
+                continue
+
+            data = r.json()
+
+            if "content" in data:
+
+                if slug not in existing:
+                    print("New valid smartrecruiters board:", slug)
+                    new_valid.append(slug)
+
+        except:
+            pass
+
+        time.sleep(0.3)
+
+    config["smartrecruiters_companies"] = sorted(
+        list(existing.union(new_valid))
+    )
+
+    with open(CONFIG_FILE, "w") as f:
+        json.dump(config, f, indent=2)
+
+    #print("\nAdded", len(new_valid), "new companies")
+    #print("Total smartrecruiters companies:", len(config["smartrecruiters_companies"]))
+
+
+# allow running standalone
+if __name__ == "__main__":
+    update_smartrecruiters()
